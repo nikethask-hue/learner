@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <title>Planos & Subscrições – Portuguese Learner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#fff; --text:#1f2a3a; --muted:#607087;
+      --accent:#14A6A6; --accent-soft:#e6f7f7; --ring:rgba(20,166,166,.18);
+      --danger:#e53935;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);color:var(--text)
+    }
+    .wrap{max-width:1024px;margin:auto;padding:32px 20px}
+    header{margin-bottom:18px;text-align:center}
+    h1{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 6px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+
+    .plans{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:16px
+    }
+    @media (max-width:900px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:640px){.plans{grid-template-columns:1fr}}
+
+    .card{
+      background:var(--card);
+      border-radius:16px;
+      padding:18px;
+      box-shadow:0 10px 30px rgba(20,40,60,.06);
+      border:1px solid #eef1f5;
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .card.expired{
+      opacity:0.7;
+      border-color:#ffcdd2;
+    }
+    .badge{
+      position:absolute;top:12px;right:-32px;
+      background:#ff9800;color:#fff;
+      padding:6px 48px;
+      transform:rotate(35deg);
+      font-size:.8rem;font-weight:700;letter-spacing:.5px
+    }
+    .badge.expired{
+      background:var(--danger);
+    }
+    .title{font-weight:700;font-size:1.1rem;margin-bottom:6px}
+    .price{display:flex;align-items:baseline;gap:6px;margin:4px 0 10px}
+    .price .num{font-size:1.7rem;font-weight:800}
+    .price .per{color:var(--muted);font-size:.9rem}
+    ul.features{
+      list-style:none;margin:10px 0 14px;padding:0;
+      display:flex;flex-direction:column;gap:8px;
+      flex-grow:1;
+    }
+    ul.features li{
+      display:flex;gap:8px;align-items:flex-start
+    }
+    ul.features li::before{
+      content:"✔";
+      display:inline-block;
+      background:var(--accent-soft);color:var(--accent);
+      border-radius:999px;width:20px;height:20px;
+      line-height:20px;text-align:center;font-size:.8rem
+    }
+    .btn{
+      appearance:none;border:0;border-radius:999px;
+      padding:10px 14px;font-weight:700;cursor:pointer;
+      background:var(--accent);color:#fff;
+      box-shadow:0 6px 18px var(--ring);
+      transition:transform .08s, background .12s, opacity .12s;
+      text-align:center;
+      text-decoration:none;
+      display:inline-block;
+      margin-top:4px;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.disabled{
+      background:#cfd8dc;
+      cursor:not-allowed;
+      box-shadow:none;
+      transform:none;
+    }
+    .meta{color:var(--muted);font-size:.85rem;margin-top:6px;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Planos & Subscrições</h1>
+      <p class="lead">Tens 30 dias grátis para experimentar. Depois escolhe Teacher Basic ou Teacher Pro.</p>
+    </header>
+
+    <section id="plans" class="plans">
+      <!-- 30 DAY TRIAL -->
+      <article
